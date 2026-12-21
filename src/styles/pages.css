@@ -235,7 +235,9 @@
   background: rgba(255, 255, 255, 0.13);
 }
 
-.about__hero-bg svg {
+.about__hero-bg img,
+.contact__hero-bg img,
+.band-hero__bg img {
   display: block;
   width: 100%;
   height: auto;

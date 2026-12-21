@@ -16,9 +16,9 @@ import './globals.css'
  *
  * The fonts are still self-hosted and still declared in `styles/fonts.css`
  * against files in `public/fonts/`. They were not moved to `next/font` because
- * they already are what `next/font` produces — local woff2, no third-party
- * request — and moving them would rewrite a working setup for no gain. The
- * preloads below are what `next/font` would have emitted anyway.
+ * they already are what `next/font` produces: local woff2, no third-party
+ * request. The production build inlines that stylesheet, so the faces are
+ * discovered during the HTML parse and no preload links are needed.
  */
 
 const GA_ID = 'G-YFG3KCWYST'
@@ -52,12 +52,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-AU" data-scroll-behavior="smooth">
       <body>
-        {/* React hoists these into <head>. Archivo first because it sets the
-            headline, which is the largest thing on the first screen. */}
-        <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
-        <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
-        <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
-
         <a className="skip-link" href="#main">
           Skip to content
         </a>

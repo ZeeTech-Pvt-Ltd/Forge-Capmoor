@@ -2,7 +2,6 @@ import { Reveal } from './Reveal'
 import { SectionHead } from './SectionHead'
 import { SECTION_IDS } from '../lib/navigation'
 import { IconDoc, IconEye, IconLock, IconShield } from './Icons'
-import { ProvenanceArt } from './TradingArt'
 
 import './Technology.css'
 
@@ -82,7 +81,15 @@ export function Technology() {
         </div>
 
         <Reveal className="tech__visual" delay={140}>
-          <ProvenanceArt className="tech__art" />
+          <img
+            className="tech__art"
+            src="/art/technology.svg"
+            alt=""
+            width="520"
+            height="470"
+            loading="lazy"
+            decoding="async"
+          />
         </Reveal>
       </div>
     </section>

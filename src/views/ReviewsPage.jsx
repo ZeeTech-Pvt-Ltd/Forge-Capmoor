@@ -2,7 +2,6 @@ import { Link } from '../lib/router'
 import { PageHero } from '../components/PageHero'
 import ReviewsSlider from '../components/ReviewsSlider'
 import { IconArrowRight } from '../components/Icons'
-import { HeroChartArt } from '../components/TradingArt'
 
 import '../styles/pages.css'
 
@@ -72,7 +71,7 @@ export default function ReviewsPage() {
       <div className="container">
         <div className="band-hero">
           <div className="band-hero__bg" aria-hidden="true">
-            <HeroChartArt />
+            <img src="/art/hero-chart.svg" alt="" width="1400" height="600" decoding="async" />
           </div>
 
           <div className="band-hero__text">

@@ -1,5 +1,4 @@
 import { Link } from '../lib/router'
-import { HeroChartArt } from './TradingArt'
 
 import './Hero.css'
 
@@ -18,7 +17,7 @@ export function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__wash" aria-hidden="true" />
       <div className="hero__market" aria-hidden="true">
-        <HeroChartArt />
+        <img src="/art/hero-chart.svg" alt="" width="1400" height="600" decoding="async" />
       </div>
       <div className="hero__overlay" aria-hidden="true" />
 

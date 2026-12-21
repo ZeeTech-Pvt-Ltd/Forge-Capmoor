@@ -138,10 +138,11 @@
   pointer-events: none;
 }
 
-.hero__market svg {
+.hero__market img {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 .hero__intro {
@@ -179,7 +180,7 @@
      element rule beats the colour inherited from `.hero` — so without this the
      headline stayed near-black on a near-black band. */
   color: var(--on-dark);
-  animation: hero-rise 880ms var(--ease-out) 110ms both;
+  animation: hero-title-rise 880ms var(--ease-out) 110ms both;
 }
 
 .hero__lead {
@@ -242,6 +243,18 @@
   }
   to {
     opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* The title lifts without fading. Starting at opacity 0 keeps the largest
+   text off the first paint and out of the LCP candidates, which left the
+   small header wordmark as the reported LCP element instead. */
+@keyframes hero-title-rise {
+  from {
+    translate: 0 18px;
+  }
+  to {
     translate: 0 0;
   }
 }

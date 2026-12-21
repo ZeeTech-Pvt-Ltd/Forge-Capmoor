@@ -1,5 +1,4 @@
 import { PageHero } from '../components/PageHero'
-import { HeroChartArt } from '../components/TradingArt'
 import { SignUpForm } from '../components/SignUpForm'
 import { IconClock, IconMail, IconPin } from '../components/Icons'
 
@@ -46,7 +45,7 @@ export default function Contact() {
       <div className="container">
         <div className="contact__hero">
           <div className="contact__hero-bg" aria-hidden="true">
-            <HeroChartArt />
+            <img src="/art/hero-chart.svg" alt="" width="1400" height="600" decoding="async" />
           </div>
 
           <div className="contact__hero-text">

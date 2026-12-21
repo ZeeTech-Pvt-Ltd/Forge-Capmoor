@@ -1,7 +1,7 @@
 import { Link } from '../lib/router'
 import { PageHero } from '../components/PageHero'
 import { IconArrowRight, IconBolt, IconCheck, IconClose, IconCompass, IconEye, IconLock, IconShield } from '../components/Icons'
-import { ActArt, ContextArt, HeroChartArt, ReasoningArt } from '../components/TradingArt'
+import { ActArt, ContextArt, ReasoningArt } from '../components/TradingArt'
 
 import '../styles/pages.css'
 
@@ -87,7 +87,7 @@ export default function About() {
               headline. aria-hidden because the Capabilities section states the
               same ideas in text. */}
           <div className="about__hero-bg" aria-hidden="true">
-            <HeroChartArt />
+            <img src="/art/hero-chart.svg" alt="" width="1400" height="600" decoding="async" />
           </div>
 
           <div className="about__hero-text">
