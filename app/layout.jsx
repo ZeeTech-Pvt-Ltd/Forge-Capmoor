@@ -46,8 +46,11 @@ export const viewport = {
 }
 
 export default function RootLayout({ children }) {
+  // base.css sets scroll-behavior: smooth on html. Next needs this attribute
+  // so it can turn smooth scrolling off during route transitions, where the
+  // animated scroll fought the router's own scroll-to-top.
   return (
-    <html lang="en-AU">
+    <html lang="en-AU" data-scroll-behavior="smooth">
       <body>
         {/* React hoists these into <head>. Archivo first because it sets the
             headline, which is the largest thing on the first screen. */}

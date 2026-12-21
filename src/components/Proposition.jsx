@@ -41,7 +41,7 @@ export function Proposition() {
           <img
             src={VISUAL.src}
             srcSet={VISUAL.srcSet}
-            sizes="(max-width: 899px) 92vw, 44vw"
+            sizes="(max-width: 391px) calc(100vw - 42px), (max-width: 899px) 350px, 414px"
             alt={VISUAL.alt}
             width="960"
             height="960"

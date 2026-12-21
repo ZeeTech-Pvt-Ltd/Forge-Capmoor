@@ -21,6 +21,9 @@ const nextConfig = {
   trailingSlash: false,
   images: { unoptimized: true },
   reactStrictMode: true,
+  experimental: {
+    inlineCss: true,
+  },
 }
 
 export default nextConfig

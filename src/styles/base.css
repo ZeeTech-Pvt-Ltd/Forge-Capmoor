@@ -487,7 +487,15 @@ p {
   html .section-title,
   html .page__section-title,
   html .cta__title,
-  html .faq__help-title {
-    font-size: 28px;
+  html .faq__help-title,
+  html .principles__title,
+  html .split__panel-title,
+  html .howto__close-title,
+  html .legal__heading {
+    font-size: 24px;
+  }
+
+  html .btn {
+    font-size: 14px;
   }
 }

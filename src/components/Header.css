@@ -192,8 +192,8 @@
   padding: 1.05rem 0.25rem;
   border-bottom: 1px solid var(--border-soft);
   font-family: var(--font-heading);
-  font-size: 1.42rem;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 500;
   letter-spacing: var(--ls-heading);
   color: var(--ink);
   border-radius: var(--r-xs);
@@ -247,7 +247,9 @@
 /* Below this width the wordmark, CTA and button together crowd the bar, so
    the CTA moves into the drawer and the bar keeps just brand + menu. */
 @media (max-width: 479px) {
-  .header__cta {
+  /* Higher specificity than `.btn` in base.css, which is emitted after this
+     file and otherwise keeps the CTA visible at these widths. */
+  .header__actions .header__cta {
     display: none;
   }
 
