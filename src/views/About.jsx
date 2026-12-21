@@ -87,7 +87,7 @@ export default function About() {
               headline. aria-hidden because the Capabilities section states the
               same ideas in text. */}
           <div className="about__hero-bg" aria-hidden="true">
-            <img src="/art/hero-chart.svg" alt="" width="1400" height="600" decoding="async" />
+            <img src="/art/hero-chart.svg" alt="" width="1400" height="600" fetchPriority="high" />
           </div>
 
           <div className="about__hero-text">

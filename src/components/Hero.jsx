@@ -17,7 +17,7 @@ export function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__wash" aria-hidden="true" />
       <div className="hero__market" aria-hidden="true">
-        <img src="/art/hero-chart.svg" alt="" width="1400" height="600" decoding="async" />
+        <img src="/art/hero-chart.svg" alt="" width="1400" height="600" fetchPriority="high" />
       </div>
       <div className="hero__overlay" aria-hidden="true" />
 

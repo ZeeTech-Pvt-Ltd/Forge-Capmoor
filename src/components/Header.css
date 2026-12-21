@@ -155,8 +155,9 @@
   width: min(86vw, 360px);
   display: flex;
   flex-direction: column;
-  gap: var(--sp-5);
-  padding: calc(var(--header-h) + 0.5rem) var(--gutter) calc(var(--sp-6) + env(safe-area-inset-bottom));
+  gap: var(--sp-4);
+  padding: calc(env(safe-area-inset-top, 0px) + 0.75rem) var(--gutter)
+    calc(var(--sp-6) + env(safe-area-inset-bottom));
   background: var(--bg);
   border-left: 1px solid var(--border-soft);
   box-shadow: var(--shadow-lg);
@@ -180,6 +181,24 @@
   transition:
     transform 380ms var(--ease-out),
     visibility 0s linear 0s;
+}
+
+/* The panel is a dialog, so it carries its own close control. The trigger in
+   the bar sits behind the panel while it is open. */
+.header__panel-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  align-self: flex-end;
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.header__panel-close:hover {
+  background: var(--surface-2);
 }
 
 .header__panel-list {

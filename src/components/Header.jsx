@@ -154,6 +154,15 @@ export function Header() {
         aria-label="Site menu"
         inert={open ? undefined : true}
       >
+        <button
+          type="button"
+          className="header__panel-close"
+          aria-label="Close menu"
+          onClick={handleClose}
+        >
+          <IconClose size={22} />
+        </button>
+
         <nav aria-label="Mobile">
           <ul className="header__panel-list">
             {NAV_LINKS.map((link, index) => (

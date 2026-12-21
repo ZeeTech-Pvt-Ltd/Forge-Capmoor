@@ -45,7 +45,7 @@ export default function Contact() {
       <div className="container">
         <div className="contact__hero">
           <div className="contact__hero-bg" aria-hidden="true">
-            <img src="/art/hero-chart.svg" alt="" width="1400" height="600" decoding="async" />
+            <img src="/art/hero-chart.svg" alt="" width="1400" height="600" fetchPriority="high" />
           </div>
 
           <div className="contact__hero-text">
