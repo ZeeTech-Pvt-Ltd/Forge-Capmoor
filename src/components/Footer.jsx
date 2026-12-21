@@ -39,9 +39,14 @@ export function Footer() {
               arrives with its entry, exit and reasoning attached.
             </p>
 
-            <Link to="/signup" className="footer__cta">
+            <a
+              href="https://vectorai360.com/"
+              className="footer__cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Create an account
-            </Link>
+            </a>
           </div>
 
           <nav className="footer__nav" aria-label="Footer">

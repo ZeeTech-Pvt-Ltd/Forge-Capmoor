@@ -45,7 +45,6 @@ export function Toolkit() {
     >
       <div className="container container--wide">
         <SectionHead
-          eyebrow="Get started"
           id="toolkit-title"
           title="How to Get Started"
           lead="Four Steps to Your First Signal"

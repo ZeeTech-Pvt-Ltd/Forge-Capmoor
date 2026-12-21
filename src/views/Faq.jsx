@@ -10,7 +10,7 @@ import '../styles/pages.css'
  * The full FAQ.
  *
  * This is the only route that emits FAQPage structured data. The homepage
- * shows a three-question teaser and links here; publishing the same schema on
+ * shows a six-question teaser and links here; publishing the same schema on
  * both URLs is duplicate structured data, which suppresses rich results
  * rather than doubling them.
  */

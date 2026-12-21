@@ -1,4 +1,3 @@
-import { Link } from '../lib/router'
 import { Reveal } from './Reveal'
 import { SectionHead } from './SectionHead'
 import { SECTION_IDS } from '../lib/navigation'
@@ -72,9 +71,14 @@ export function Technology() {
             signals are for guidance only, and results are never guaranteed.
           </p>
 
-          <Link to="/signup" className="btn btn--primary tech__action">
+          <a
+            href="https://vectorai360.com/"
+            className="btn btn--primary tech__action"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Create a Protected Account
-          </Link>
+          </a>
         </div>
 
         <Reveal className="tech__visual" delay={140}>

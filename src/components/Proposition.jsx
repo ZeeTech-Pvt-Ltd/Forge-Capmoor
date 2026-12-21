@@ -25,7 +25,6 @@ export function Proposition() {
         <div className="proposition__text">
           <SectionHead
             align="start"
-            eyebrow="What it is"
             id="proposition-title"
             title="What Is Forge Capmoor?"
             lead="Forge Capmoor is a trading signals provider that analyzes the crypto, forex, stock and commodity markets and sends members specific buy or sell recommendations, complete with an entry price, stop-loss, take-profit target and the reasoning behind each trade, so they can make informed decisions on their own terms."

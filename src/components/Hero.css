@@ -158,13 +158,10 @@
   /* 22ch, per the operator, so the headline has room for three balanced lines
      at the 65px desktop size. */
   max-width: 22ch;
-  /* A step up from --fs-display and a little tighter. The whole headline is
-     shorter now, so it can carry more size without running off the measure —
-     and at this weight the display face is what makes the block read as a
-     masthead rather than as a page title. */
   /* 65px at desktop, per the operator. It stays a clamp rather than a flat
      65px because a fixed size would set the headline at 65px on a 390px phone
-     too, where it would run to several lines and push the CTA off the fold. */
+     too, where it would run to several lines and push the CTA off the fold.
+     The 320px rule below takes over at the narrowest width. */
   font-size: clamp(2.2rem, 1rem + 6vw, 4.0625rem);
   /* 600. Two treatments were tried before it and both were removed: splitting
      the two halves by colour, then by weight (500 against 800). Each made two

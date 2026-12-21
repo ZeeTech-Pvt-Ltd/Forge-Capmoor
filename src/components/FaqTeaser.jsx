@@ -1,5 +1,7 @@
+import { Link } from '../lib/router'
 import { SectionHead } from './SectionHead'
 import { FaqAccordion } from './FaqAccordion'
+import { IconArrowRight } from './Icons'
 import { FAQ_ITEMS } from '../lib/faq'
 import { SECTION_IDS } from '../lib/navigation'
 
@@ -8,9 +10,8 @@ import './FAQ.css'
 /**
  * The homepage FAQ.
  *
- * The document supplies all nine questions, so all nine render here. The
- * accordion keeps the page compact while nothing is hidden from a reader who
- * wants an answer.
+ * The homepage shows the first six questions. The remaining three, and the
+ * full set, live on /faq and are reached from the button below.
  *
  * Deliberately emits no FAQPage structured data; the full set lives on /faq
  * and carries the schema there.
@@ -21,7 +22,14 @@ export function FaqTeaser() {
       <div className="container">
         <SectionHead id="faq-title" title="FAQs" />
 
-        <FaqAccordion items={FAQ_ITEMS} />
+        <FaqAccordion items={FAQ_ITEMS} limit={6} />
+
+        <p className="faq__more">
+          <Link to="/faq" className="btn btn--primary">
+            Read All FAQs
+            <IconArrowRight size={18} className="btn__icon" />
+          </Link>
+        </p>
       </div>
     </section>
   )

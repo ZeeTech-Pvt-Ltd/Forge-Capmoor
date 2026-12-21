@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useRoute } from '../lib/router'
 import { DEFAULT_COUNTRY, findCountry, nationalDigitRange } from '../lib/countries'
 import { detectCountry } from '../lib/geo'
+import { SITE_ORIGIN } from '../lib/seo'
 import { IconArrowRight } from './Icons'
 import { PhoneField } from './PhoneField'
 
@@ -17,16 +18,19 @@ import './SignUpForm.css'
  * still delivers. NEXT_PUBLIC_CONTACT_ENDPOINT remains as an override for a
  * staging host. Either way the value is inlined at build time.
  *
- * ACCOUNT_PASSWORD is a template constant, not a secret: every site on this
- * template ships it in the public bundle. OFFER_NAME routes the lead to Forge
- * Capmoor; omitting it drops the lead into a shared default funnel. The relay
- * adds the visitor's IP itself from the connection, so the browser never sends
- * it.
+ * OFFER_NAME routes the lead to Forge Capmoor; omitting it drops the lead into
+ * a shared default funnel. The relay adds the visitor's IP itself from the
+ * connection, so the browser never sends it.
+ *
+ * The wire format carries eight keys: email, firstName, lastName, phone,
+ * offerName, custom1 (site origin), custom2 (the full URL of the page the form
+ * was submitted from) and custom3 (the literal "a"). This relay does not take
+ * the old template password key, and an unexpected key risks a validation
+ * reject.
  */
 const DEFAULT_ENDPOINT = 'https://meridianc-au.com/webactive-gb.php'
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || DEFAULT_ENDPOINT
 const OFFER_NAME = 'ForgeCapmoor-Site'
-const ACCOUNT_PASSWORD = 'Lh23s3'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -301,6 +305,13 @@ export function SignUpForm({ tone = 'light', submitLabel = 'Create an account' }
     const country = findCountry(values.phoneCountry)
     const national = withoutDialPrefix(phoneDigits(values.phone), country)
 
+    // The page the visitor submits from. The homepage, /contact and /signup all
+    // render this form, and the relay records which page the lead came from.
+    const pageUrl =
+      typeof window === 'undefined'
+        ? `${SITE_ORIGIN}/`
+        : `${window.location.origin}${window.location.pathname}`
+
     setStatus('submitting')
 
     try {
@@ -311,9 +322,11 @@ export function SignUpForm({ tone = 'light', submitLabel = 'Create an account' }
           email: values.email.trim(),
           firstName: values.firstName.trim(),
           lastName: values.lastName.trim(),
-          password: ACCOUNT_PASSWORD,
           phone: `+${country.dial}${national}`,
           offerName: OFFER_NAME,
+          custom1: SITE_ORIGIN,
+          custom2: pageUrl,
+          custom3: 'a',
         }),
       })
 

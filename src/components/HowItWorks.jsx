@@ -38,11 +38,7 @@ export function HowItWorks() {
       aria-labelledby="how-title"
     >
       <div className="container container--wide">
-        <SectionHead
-          eyebrow="How it works"
-          id="how-title"
-          title="How Forge Capmoor Signals Work"
-        />
+        <SectionHead id="how-title" title="How Forge Capmoor Signals Work" />
 
         <ol className="how__track">
           {STEPS.map((step, index) => (

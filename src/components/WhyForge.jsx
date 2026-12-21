@@ -35,12 +35,7 @@ export function WhyForge() {
     <section className="section why" aria-labelledby="why-title">
       <div className="container container--wide why__inner">
         <div className="why__head">
-          <SectionHead
-            align="start"
-            eyebrow="Why choose us"
-            id="why-title"
-            title="Why Choose Us"
-          />
+          <SectionHead align="start" id="why-title" title="Why Choose Us" />
         </div>
 
         <ol className="why__list">
